@@ -57,7 +57,7 @@ const projects: {
   {
     id: 4,
     title: "Spotify Track Deduplication",
-    date: 2025,
+    date: 2026,
     description: [
       "I led the design of a feature in the Spotify mobile app that aims to declutter search results by deduplicating similar recordings of a single song.",
       "I also led multiple rounds of user research to inform the designs.",
