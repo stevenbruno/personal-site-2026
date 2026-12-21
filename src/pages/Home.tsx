@@ -2,15 +2,18 @@ import { useState, useEffect } from "react";
 
 type ProjectImage = { src: string; style?: React.CSSProperties };
 
-const projects: {
+type Entry = {
   id: number;
   title: string;
-  description: string | string[];
+  description: React.ReactNode | React.ReactNode[];
   date: number;
   images: ProjectImage[];
   columns?: number;
   hidden?: boolean;
-}[] = [
+  link?: string;
+};
+
+const projects: Entry[] = [
   {
     id: 8,
     title: "Spotify Search Experience",
@@ -97,7 +100,28 @@ const projects: {
   },
 ];
 
-type View = "projects" | "about";
+const games: Entry[] = [
+  {
+    id: 1,
+    title: "Jungle Rumblers",
+    date: 2026,
+    link: "https://junglerumblers.com",
+    description: [
+      <>
+        A top-down arena game starring animal rumblers, built with JavaScript, three.js, Rive, Blender, and{" "}
+        <a href="https://vitejs.dev/" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-900 dark:hover:text-white transition-colors duration-150">Vite</a>.
+        Online multiplayer hosted on AWS.
+      </>,
+      <>
+        Play at{" "}
+        <a href="https://junglerumblers.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-900 dark:hover:text-white transition-colors duration-150">junglerumblers.com</a>
+      </>,
+    ],
+    images: [{ src: "/images/jungle-rumblers-1.png" }],
+  },
+];
+
+type View = "projects" | "about" | "games";
 
 function ExternalLinkIcon({ size }: { size: number }) {
   return (
@@ -153,6 +177,60 @@ export default function Home() {
       ? "font-semibold text-sm text-[#E8735A] dark:text-[#E8729A] pb-3 border-b-2 border-[#E8735A] dark:border-[#E8729A] transition-colors duration-150"
       : "font-semibold text-sm text-gray-400 dark:text-gray-500 pb-3 border-b-2 border-transparent hover:text-gray-900 dark:hover:text-white transition-colors duration-150";
 
+  const openImage = (entry: Entry, src: string) => {
+    if (entry.link) window.open(entry.link, "_blank", "noopener,noreferrer");
+    else setLightboxSrc(src);
+  };
+
+  const renderEntries = (entries: Entry[]) =>
+    entries.filter((project) => !project.hidden).map((project) => (
+          <section key={project.id} className="border-t border-gray-200 dark:border-gray-800">
+            <div className="max-w-[1400px] mx-auto px-8 py-24">
+              <div className="flex flex-col md:flex-row gap-12 md:gap-16 items-start">
+                {/* Left: title + description — sticky on desktop */}
+                <div className="shrink-0 md:w-1/3 md:sticky md:top-16">
+                  <h2 className="font-bold text-sm mb-3">
+                    {project.link ? (
+                      <a href={project.link} target="_blank" rel="noopener noreferrer" className="hover:text-[#E8735A] dark:hover:text-[#E8729A] transition-colors duration-150">{project.title}</a>
+                    ) : project.title}
+                  </h2>
+                  {Array.isArray(project.description) ? (
+                    <div className="flex flex-col gap-3">
+                      {project.description.map((para, i) => (
+                        <p key={i} className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{para}</p>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{project.description}</p>
+                  )}
+                  <p className="text-sm text-gray-500 dark:text-gray-500 mt-4">{project.date}</p>
+                </div>
+
+                {/* Right: images */}
+                <div className="flex-1 flex flex-col gap-4">
+                  {project.columns === 2 ? (
+                    (() => {
+                      const chunks: ProjectImage[][] = [];
+                      for (let i = 0; i < project.images.length; i += 2) chunks.push(project.images.slice(i, i + 2));
+                      return chunks.map((chunk, ci) => (
+                        <div key={ci} className="flex flex-row gap-4">
+                          {chunk.map((img, ii) => (
+                            <img key={ii} src={img.src} alt="" className="flex-1 min-w-0 w-0 h-auto cursor-pointer" style={img.style} onClick={() => openImage(project, img.src)} />
+                          ))}
+                        </div>
+                      ));
+                    })()
+                  ) : (
+                    project.images.map((img, i) => (
+                      <img key={i} src={img.src} alt={project.link ? project.title : ""} className="w-full h-auto cursor-pointer" style={img.style} onClick={() => openImage(project, img.src)} />
+                    ))
+                  )}
+                </div>
+              </div>
+            </div>
+          </section>
+    ));
+
   return (
     <div className="bg-white dark:bg-transparent min-h-screen">
 
@@ -169,6 +247,9 @@ export default function Home() {
             <ExternalLinkIcon size={11} />
             Music
           </a>
+          <button onClick={() => setView("games")} className={tabItemClass(view === "games")}>
+            Games
+          </button>
         </div>
       </nav>
 
@@ -181,6 +262,11 @@ export default function Home() {
               desktop and mobile apps. Most recently I helped to design the Spotify
               consumer desktop and mobile apps. Before that, I designed restaurant
               software at Toast.
+            </p>
+          )}
+          {view === "games" && (
+            <p className="text-lg leading-relaxed text-gray-900 dark:text-white max-w-[500px] mr-auto">
+              In my spare time, I also like to create video games. Here's what I've been working on recently.
             </p>
           )}
           {view === "about" && (
@@ -215,59 +301,19 @@ export default function Home() {
               <ExternalLinkIcon size={14} />
               Music
             </a>
+            <button onClick={() => setView("games")} className={navItemClass(view === "games")}>
+              Games
+            </button>
           </nav>
         </div>
       </section>
 
-      {/* Content area — swaps between projects and about */}
-      {view === "projects" ? (
-        projects.filter((project) => !project.hidden).map((project) => (
-          <section key={project.id} className="border-t border-gray-200 dark:border-gray-800">
-            <div className="max-w-[1400px] mx-auto px-8 py-24">
-              <div className="flex flex-col md:flex-row gap-12 md:gap-16 items-start">
-                {/* Left: title + description — sticky on desktop */}
-                <div className="shrink-0 md:w-1/3 md:sticky md:top-16">
-                  <h2 className="font-bold text-sm mb-3">{project.title}</h2>
-                  {Array.isArray(project.description) ? (
-                    <div className="flex flex-col gap-3">
-                      {project.description.map((para, i) => (
-                        <p key={i} className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{para}</p>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{project.description}</p>
-                  )}
-                  <p className="text-sm text-gray-500 dark:text-gray-500 mt-4">{project.date}</p>
-                </div>
+      {/* Content area — project-style lists for projects and games */}
+      {view === "projects" && renderEntries(projects)}
+      {view === "games" && renderEntries(games)}
 
-                {/* Right: images */}
-                <div className="flex-1 flex flex-col gap-4">
-                  {project.columns === 2 ? (
-                    (() => {
-                      const chunks: ProjectImage[][] = [];
-                      for (let i = 0; i < project.images.length; i += 2) chunks.push(project.images.slice(i, i + 2));
-                      return chunks.map((chunk, ci) => (
-                        <div key={ci} className="flex flex-row gap-4">
-                          {chunk.map((img, ii) => (
-                            <img key={ii} src={img.src} alt="" className="flex-1 min-w-0 w-0 h-auto cursor-pointer" style={img.style} onClick={() => setLightboxSrc(img.src)} />
-                          ))}
-                        </div>
-                      ));
-                    })()
-                  ) : (
-                    project.images.map((img, i) => (
-                      <img key={i} src={img.src} alt="" className="w-full h-auto cursor-pointer" style={img.style} onClick={() => setLightboxSrc(img.src)} />
-                    ))
-                  )}
-                </div>
-              </div>
-            </div>
-          </section>
-        ))
-      ) : null}
-
-      {/* Back to top — projects only */}
-      {view === "projects" && (
+      {/* Back to top — project-style lists only */}
+      {view !== "about" && (
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Scroll to top"
