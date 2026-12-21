@@ -10,6 +10,7 @@ type Entry = {
   images: ProjectImage[];
   columns?: number;
   hidden?: boolean;
+  shadow?: boolean;
   link?: string;
 };
 
@@ -27,6 +28,7 @@ const projects: Entry[] = [
   },
   {
     id: 9,
+    shadow: true,
     title: "Spotify Agent Earcons",
     date: 2026,
     description: [
@@ -38,6 +40,7 @@ const projects: Entry[] = [
   },
   {
     id: 10,
+    shadow: true,
     title: "Spotify Playlist Cover Art Generator",
     date: 2026,
     description: "I created an internal tool to create infinite variations of curated artwork themes for a new playlist type on Spotify.",
@@ -45,6 +48,7 @@ const projects: Entry[] = [
   },
   {
     id: 1,
+    shadow: true,
     title: "Spotify Smart Search Filters",
     date: 2026,
     description: [
@@ -69,6 +73,7 @@ const projects: Entry[] = [
   },
   {
     id: 3,
+    shadow: true,
     title: "Spotify Agent Conversation Analysis",
     date: 2026,
     description: [
@@ -111,6 +116,7 @@ const projects: Entry[] = [
   },
   {
     id: 7,
+    shadow: true,
     title: "Toast Payroll Process Redesign",
     date: 2022,
     description: "In 2021, Toast wanted to redesign their software tool for restaurant payroll management. This was a flagship feature upon which an entire line of Toast business was built. But for users, the feature was confusing, time-consuming, and easy to mess up. I co-led a redesign that made the payroll process more streamlined and led to significant user time savings.",
@@ -240,7 +246,7 @@ export default function Home() {
                     })()
                   ) : (
                     project.images.map((img, i) => (
-                      <img key={i} src={img.src} alt={project.link ? project.title : ""} className="w-full h-auto cursor-pointer" style={img.style} onClick={() => openImage(project, img.src)} />
+                      <img key={i} src={img.src} alt={project.link ? project.title : ""} className={`w-full h-auto cursor-pointer${project.shadow ? " [filter:drop-shadow(0_2px_6px_rgba(0,0,0,0.18))_drop-shadow(0_14px_28px_rgba(0,0,0,0.22))]" : ""}`} style={img.style} onClick={() => openImage(project, img.src)} />
                     ))
                   )}
                 </div>
