@@ -15,8 +15,9 @@ const projects: {
     title: "Spotify Search Experience",
     date: 2026,
     description: [
-      "I currently lead design for the Search product area on the Spotify mobile app. In this role, I oversee and design the distribution of each new content vertical that Spotify makes available for users, from mixed playlists, to audiobooks, to music videos, to podcast videos, and everything in between.",
-      "In this work, the team and I work to balance business goals across distribution, retrieval, engagement, education, and discovery.",
+      "In 2025 and 2026, I led design for the Search product area on the Spotify mobile app. In this role, I oversaw and designed the distribution of each new content vertical that Spotify made available for users, from mixed playlists, to audiobooks, to music videos, to podcast videos, and everything in between.",
+      "In this work, the team and I balanced business goals across distribution, retrieval, engagement, education, and discovery.",
+      "I also rebuilt the Search design system and core flows in code, so any designer on the team could prototype and iterate on the UX directly with AI coding agents.",
     ],
     images: [{ src: "/images/Distribution.png" }],
   },
@@ -176,18 +177,18 @@ export default function Home() {
         <div className="flex items-start gap-16">
           {view === "projects" && (
             <p className="text-lg leading-relaxed text-gray-900 dark:text-white max-w-[500px] mr-auto">
-              I'm Steven, a product designer with {new Date().getFullYear() - 2019} years of experience designing
-              desktop and mobile apps. Currently, I'm helping to design the{" "}
-              Spotify mobile app. Previously, I worked at{" "}
-              <a href="https://pos.toasttab.com/?srsltid=AfmBOopu4InSUsLf1tRH0ZVGSpGD7Tb3BAysJlnO2_3v4gq98dTEPtJz" target="_blank" rel="noopener noreferrer" className="hover:text-[#ff4c01] transition-colors duration-150">Toast</a>.
+              I'm Steven, a product designer with {new Date().getFullYear() - 2018} years of experience designing
+              desktop and mobile apps. Most recently I helped to design the Spotify
+              consumer desktop and mobile apps. Before that, I designed restaurant
+              software at Toast.
             </p>
           )}
           {view === "about" && (
             <div className="flex flex-col gap-5 text-gray-600 dark:text-gray-400 leading-relaxed max-w-[674px] mr-auto text-lg">
               <p>My name is Steven Bruno. I'm a digital product designer living in Brooklyn.</p>
               <p>I grew up in Los Angeles and then moved to Chicago to study Civil Engineering. At the time, I planned on pursuing a career in Architecture. Along the way, I discovered my passion for digital product design, and I've pursued this career ever since.</p>
-              <p>Currently, I work with an incredibly talented team to help design and build the Spotify mobile app. Previously, I worked at Toast, a restaurant technology company.</p>
-              <p>Outside of work, I love to make music, play soccer, paint, and surf.</p>
+              <p>Most recently I helped to design the Spotify consumer desktop and mobile apps. Before that, I worked at Toast, a restaurant technology company.</p>
+              <p>Outside of work, I love to make music, play soccer, and surf.</p>
               <p>I built this site with Claude Code, React, Typescript, and TailwindCSS.</p>
               <a href="https://www.linkedin.com/in/stevenjbruno/" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:opacity-70 transition-opacity duration-150">LinkedIn</a>
               <img
