@@ -52,9 +52,7 @@ const projects: {
     date: 2026,
     description: [
       "I led the design of an internal tool that allows Spotify teammates to better understand why and how external users converse with the new Spotify conversational DJ.",
-      "In this project, I designed and developed a message classification system, various analysis visualizations, and an llm-powered chatbot that enabled internal users to ask questions of the data.",
-      "I built this site with Claude Code using React and Typescript.",
-    ],
+      "In this project, I designed and developed a message classification system, various analysis visualizations, and an llm-powered chatbot that enabled internal users to ask questions of the data.",    ],
     images: [{ src: "/images/convo-analysis-newer-1.png" }],
   },
   {
