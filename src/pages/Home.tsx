@@ -26,6 +26,24 @@ const projects: Entry[] = [
     images: [{ src: "/images/Distribution.png" }],
   },
   {
+    id: 9,
+    title: "Spotify Agent Earcons",
+    date: 2026,
+    description: [
+      "I leveraged my background in music production to compose earcons (audio cues) for the Spotify agent in the consumer mobile app. I created sounds for microphone activation and deactivation, mute and unmute, and agent thinking states.",
+      "I synthesized the sounds from scratch using Ableton and Arturia Pigments.",
+      "I also created a tool for internal stakeholders to preview and review the alternative sounds that I created.",
+    ],
+    images: [{ src: "/images/earcons.png" }],
+  },
+  {
+    id: 10,
+    title: "Spotify Playlist Cover Art Generator",
+    date: 2026,
+    description: "I created an internal tool to create infinite variations of curated artwork themes for a new playlist type on Spotify.",
+    images: [{ src: "/images/artwork-generator.png" }],
+  },
+  {
     id: 1,
     title: "Spotify Smart Search Filters",
     date: 2026,
