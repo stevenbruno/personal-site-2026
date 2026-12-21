@@ -9,13 +9,14 @@ const projects: {
   date: number;
   images: ProjectImage[];
   columns?: number;
+  hidden?: boolean;
 }[] = [
   {
     id: 8,
     title: "Spotify Search Experience",
     date: 2026,
     description: [
-      "In 2025 and 2026, I led design for the Search product area on the Spotify mobile app. In this role, I oversaw and designed the distribution of each new content vertical that Spotify made available for users, from mixed playlists, to audiobooks, to music videos, to podcast videos, and everything in between.",
+      "In 2025 and 2026, I led design for the Search product area on the Spotify mobile app. In this role, I oversaw and designed the distribution of each new content vertical that Spotify made available to users, from mixed playlists, to audiobooks, to music videos, to podcast videos, and everything in between.",
       "In this work, the team and I balanced business goals across distribution, retrieval, engagement, education, and discovery.",
       "I also rebuilt the Search design system and core flows in code, so any designer on the team could prototype and iterate on the UX directly with AI coding agents.",
     ],
@@ -38,6 +39,7 @@ const projects: {
     id: 2,
     title: "Spotify Agentic Search",
     date: 2026,
+    hidden: true,
     description: [
       "I co-lead the design of the future of agentic search within Spotify.",
       "This is a confidential project. A case study can be made available upon request.",
@@ -221,7 +223,7 @@ export default function Home() {
 
       {/* Content area — swaps between projects and about */}
       {view === "projects" ? (
-        projects.map((project) => (
+        projects.filter((project) => !project.hidden).map((project) => (
           <section key={project.id} className="border-t border-gray-200 dark:border-gray-800">
             <div className="max-w-[1400px] mx-auto px-8 py-24">
               <div className="flex flex-col md:flex-row gap-12 md:gap-16 items-start">
